@@ -167,7 +167,7 @@ $ sls invoke -f shorten -p <path_to_payload>
 
 Here _shorten_ refers to the function name as defined in the `serverless.yml` file.
 
-However for the payload this time you will need to provide the whole API Gateway event. Fortunately the Serverless CLI already have you covered for this:
+However for the payload this time you will need to provide the whole API Gateway event. Fortunately the Serverless CLI already has you covered for this:
 
 ```bash
 $ sls generate-event \
