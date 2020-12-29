@@ -1,6 +1,4 @@
-## Getting started with the Serverless framework
-
-### Install
+## Install
 
 In MacOS X you can install it via Homebrew:
 
@@ -15,7 +13,7 @@ Alternatively others operating systems (namely CI servers) can install it via np
 $ npm install -g serverless
 ```
 
-### Create a project
+## Create a project
 
 There are two methods for creating a Serverless project. The first one is using the builtin wizard although only Node and Python runtimes are currently supported:
 
@@ -30,7 +28,7 @@ The second one uses the *create* subcommand:
 $ sls create -t aws-python3 -p aws-lambda-url-shortener -n url-shortener
 ```
 
-### Provide your function
+## Provide your function
 
 Whichever the method you will end up with an example function named *hello* inside a `handler.py` file:
 
@@ -82,7 +80,7 @@ functions:
 
 In this case an API will be created automatically upon deployment in the [API Gateway](https://aws.amazon.com/es/api-gateway/) and hooked into our lambda function defined earlier.
 
-### Managing Python dependencies
+## Managing Python dependencies
 
 https://www.serverless.com/blog/serverless-python-packaging
 
@@ -114,7 +112,7 @@ https://www.serverless.com/blog/serverless-python-packaging
        dockerizePip: non-linux|true|false
    ```
 
-### Deployment
+## Deployment
 
 ```bash
 $ sls deploy -v
@@ -141,7 +139,7 @@ Finally for removing all the resources attached to your service (or _undeploying
 $ sls remove -v
 ```
 
-### Testing
+## Testing
 
 Once you deploy your function you will see the API endpoint that triggers it in the summary section at the end:
 
