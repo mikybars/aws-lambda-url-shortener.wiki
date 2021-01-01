@@ -1,14 +1,16 @@
-# Workflow Overview
+# Overview
 
 ## The Homepage
+
+![serverless-homepage](https://user-images.githubusercontent.com/43891734/103442684-d8056f80-4c58-11eb-8424-e16ebc4698b1.jpg)
 
 1. The user enters the URL of the homepage in his browser: https://migueli.to
 
 2. The domain name gets resolved as an [ALIAS record](https://support.dnsimple.com/articles/differences-between-a-cname-alias-url/) pointing to a CloudFront distribution. The SSL certificate issued to migueli.to is valid as migueli.to is an **Alternative Domain Name** for the distribution and the certificate is properly bound to it.
-3. The CloudFront distribution acts as a Content Delivery Network (CDN) for a static website hosted in an S3 bucket. This website consists of just the index.html that the user sees on the browser window plus a bunch of css and js files.
-4. The homepage is then rendered in the browser window. The user enters a URL in the box and hit the **Shorten link** button.
+3. The CloudFront distribution acts as a Content Delivery Network (CDN) for a static website hosted in an S3 bucket. This website consists of just the index.html that the user sees in the browser window plus a bunch of css and js files.
+4. The homepage is then rendered in the browser window. The user enters a URL in the box and then hit the **Shorten link** button.
 5. An asynchronous call is made against an API Gateway endpoint. This endpoint in turn triggers a Lambda function that generates a short unique code (e.g. xC8LZ18) for the URL passed as an argument.
-6. This code is actually the name of a file in an S3 bucket (for simplicity the same bucket used to host the website). The file, using [a special feature of S3](https://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html), is created with an attribute that points to the origin URL (the file is empty indeed as its only purpose is to redirect the user back to this URL).
+6. This code is actually the name of a file in an S3 bucket (for simplicity the same bucket used to host the website). The file, using [a special feature of S3](https://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html), is created with an attribute that points to the origin URL (the file is indeed empty as its only purpose is to redirect the user back to this URL).
 7. The shortened URL gets back to the user as a link.
 
 ## Shortened URLs
