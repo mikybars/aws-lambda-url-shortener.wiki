@@ -2,7 +2,7 @@
 
 ## Visit the homepage
 
-![serverless-homepage](https://user-images.githubusercontent.com/43891734/103442684-d8056f80-4c58-11eb-8424-e16ebc4698b1.jpg)
+![serverless-homepage](https://user-images.githubusercontent.com/43891734/103460154-60951600-4d14-11eb-95b6-9ada675806de.png)
 
 1. The user enters the URL of the homepage in his browser: https://migueli.to
 
@@ -15,7 +15,7 @@
 
 ## Follow a shortened link
 
-![serverless-follow-link](https://user-images.githubusercontent.com/43891734/103443134-6deec980-4c5c-11eb-9f02-5474645e4fb5.jpg)
+![serverless-follow-link](https://user-images.githubusercontent.com/43891734/103460260-3001ac00-4d15-11eb-9d77-7007e192d936.png)
 
 1. The user clicks on the generated short URL: https://migueli.to/xC8LZ18
 2. The domain name gets resolved as an alias of a CloudFront distribution, that in turn has an S3 bucket as origin. (same)
