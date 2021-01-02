@@ -40,11 +40,11 @@ http://migueli.to.s3-website-eu-west-1.amazonaws.com/
 
 ### Domain name
 
-If you want to use your own domain name with your S3 bucket instead of the virtual hosted style URL they provide then you will need to name your bucket accordingly. From the [official documentation](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingCustomURLs) of S3:
+If you want to use your own domain name with your S3 bucket instead of the virtual hosted style URL that AWS provides then you will need to name your bucket accordingly. Following the recommendations from the [official documentation](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingCustomURLs) of S3:
 
 > Amazon S3 uses the hostname to determine the bucket name. So the CNAME and the bucket name must be the same.
 
-In other words, when you go to your DNS provider to configure your domain name so that points to your bucket (either as an ALIAS or a CNAME record) you must make sure that both the bucket and the domain are named equal in order for Amazon to link them together.
+In other words, when you go to your DNS provider to configure your domain name so that points to your bucket (either as an ALIAS or a CNAME record) you must make sure that both the bucket and the domain are named equal in order for AWS to link them together.
 
 Also don't forget that the ALIAS or CNAME record should use the static website URL and not the default one.
 
@@ -56,7 +56,7 @@ As the [official documentation](https://docs.aws.amazon.com/AmazonS3/latest/dev/
 
 When setting up your CloudFront distribution there are two things that you must pay attention to:
 
-* Upon clicking on the **Origin Domain Name** input field under the Origin Settings you will be presented with a dropdown of AWS resources that are candidate origins, the first one being most likely your S3 bucket. You MUST NOT select this bucket origin but instead fill it in with the static website URL.
+* Clicking inside the **Origin Domain Name** input field (under Origin Settings) will display a dropdown of AWS resources that are candidate origins, the first one being most likely your S3 bucket. You MUST NOT select this bucket origin but instead fill it in with the static website URL.
 * The **Default Root Object** setting (under Distribution Settings) must be filled in with your homepage path, e.g. index.html.
 
 Additionally don't forget to update your DNS records to point to your distribution **Domain Name**, e.g. d2d122jwaflsc1.cloudfront.net.
@@ -71,7 +71,7 @@ For enabling HTTPS access with CloudFront you will first need to load your certi
 
 Make sure to check out [the correct format required](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-prerequisites.html) for all of these documents.
 
-Finally go to your distribution settings and fill in the **Alternate Domain Names** with your domain name and select the **Custom SSL Certificate** you just imported from the dropdown presented upon clicking the input field:
+Finally go to your distribution settings and fill in the **Alternate Domain Names** with your domain name and select the **Custom SSL Certificate** you've just imported from the dropdown### :
 
 ![CloudFront settings](https://user-images.githubusercontent.com/43891734/103251669-f9750b80-4979-11eb-898c-35077c75d3f6.png)
 
@@ -79,24 +79,22 @@ Finally go to your distribution settings and fill in the **Alternate Domain Name
 
 When hitting the **Shorten link** button on the homepage an asynchronous call will be made against an API Gateway endpoint to retrieve the shortened URL from your Lambda function.
 
-The only thing you need to remember is to copy this endpoint URL into the `action` attribute of the form. There are a bunch of methods you can use to obtain this URL:
+The only thing you need to remember is to copy the endpoint URL into the `action` attribute of the homepage's form. There are a bunch of methods you can use to obtain the endpoint of your API:
 
-* The easiest is to look for it in the `sls deploy` command output:
+* Find it at the end of the `sls deploy` command output:
 
   ```yaml
   endpoints:
     POST - https://n4d3b0b0of.execute-api.eu-west-1.amazonaws.com/dev/
   ```
 
-  But you may have missed it when you deployed and now you're stuck not knowing where to look. In that case there are a couple of alternative methods.
+  Don't worry if you missed it though. You've already got a couple of alternative options. 
 
 * Build it yourself by using the AWS CLI:
 
   ```bash
   API_ID=$(aws apigateway get-rest-apis --output text --query 'items[0].id')
-  AWS_REGION=$(aws configure get region)  # in case you've got a profile activated
-  AWS_REGION=$(jq -r '.region' <config.json)  # always better from a config file
-  API_STAGE="dev"
+  AWS_REGION=$(jq -r '.region' <config.json)
   API_STAGE=$(jq -r '.stage' <config.json)
   INVOKE_URL="https://${API_ID}.execute-api.${AWS_REGION}.amazonaws.com/${API_STAGE}"
   ```
